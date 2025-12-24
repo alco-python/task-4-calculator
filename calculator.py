@@ -102,7 +102,7 @@ class Calculator:
     def _safe_div(a: float, b: float) -> float:
         """Обработка деления c учетом бесконечностей."""
         if b == 0:
-            return float('inf') if a > 0 else (float('-inf') if a < 0 else float('nan'))
+            return float('nan')
         return a / b
 
     def _evaluate_rpn(self, rpn_queue: list) -> float:
@@ -198,4 +198,5 @@ class Calculator:
 
 if __name__ == "__main__":
     calc = Calculator()
+
     calc.run_interactive()
